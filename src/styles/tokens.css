@@ -1,0 +1,108 @@
+/* hallmark v2.0.0 | theme: custom | idea: "Hydrographic estuary atlas mindmap for Ca Mau natural geography" | vibe: "crisp maritime cartography, tactile ink, calm focus" | posture: balanced | axes: light-dark/humanist-grotesk/chromatic-teal */
+/* critique: Replaced generic Tailwind slate floating cards, emoji icons, and linear teal-blue gradients with an OKLCH hydrographic chart system, unified stroke icons, semantic toolbar/dialog primitives, and choreographed Anime.js reflow motion. */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Neutrals — Estuary mineral light / Deep gulf ink dark */
+  --color-canvas: light-dark(oklch(0.968 0.008 205), oklch(0.165 0.018 224));
+  --color-canvas-grid: light-dark(oklch(0.865 0.014 208), oklch(0.275 0.02 222));
+  --color-canvas-axis: light-dark(oklch(0.915 0.012 206), oklch(0.225 0.018 223));
+
+  --color-surface: light-dark(oklch(0.994 0.004 205), oklch(0.212 0.02 224));
+  --color-surface-raised: light-dark(oklch(0.998 0.004 205), oklch(0.245 0.021 224));
+  --color-surface-subtle: light-dark(oklch(0.946 0.01 206), oklch(0.268 0.021 223));
+  --color-surface-hover: light-dark(oklch(0.922 0.014 205), oklch(0.305 0.023 223));
+  --color-surface-active: light-dark(oklch(0.892 0.018 203), oklch(0.34 0.025 222));
+
+  --color-ink: light-dark(oklch(0.205 0.024 222), oklch(0.945 0.008 205));
+  --color-ink-secondary: light-dark(oklch(0.415 0.022 218), oklch(0.765 0.014 212));
+  --color-ink-muted: light-dark(oklch(0.495 0.018 216), oklch(0.655 0.016 214));
+  --color-ink-inverse: light-dark(oklch(0.99 0.004 205), oklch(0.155 0.02 224));
+
+  --color-border: light-dark(oklch(0.845 0.014 210), oklch(0.335 0.02 222));
+  --color-border-strong: light-dark(oklch(0.735 0.02 212), oklch(0.45 0.022 220));
+  --color-divider: light-dark(oklch(0.895 0.012 208), oklch(0.295 0.018 222));
+
+  /* Primary maritime mangrove accent */
+  --color-accent: light-dark(oklch(0.435 0.098 188), oklch(0.725 0.108 186));
+  --color-accent-strong: light-dark(oklch(0.365 0.092 188), oklch(0.795 0.102 186));
+  --color-accent-soft: light-dark(oklch(0.925 0.032 188), oklch(0.275 0.042 190));
+  --color-accent-ink: light-dark(oklch(0.992 0.005 188), oklch(0.155 0.025 192));
+
+  /* Focus ring & search highlight */
+  --color-focus: light-dark(oklch(0.44 0.135 232), oklch(0.77 0.125 224));
+  --color-match: light-dark(oklch(0.58 0.165 65), oklch(0.80 0.15 74));
+  --color-match-soft: light-dark(oklch(0.945 0.055 78), oklch(0.30 0.055 68));
+  --color-done: light-dark(oklch(0.46 0.125 152), oklch(0.74 0.125 152));
+  --color-done-soft: light-dark(oklch(0.935 0.038 152), oklch(0.27 0.046 154));
+
+  /* Six domain-mapped branch palettes (OKLCH, >= 22deg hue separation) */
+  /* 1. Alluvial Ochre — Dia hinh & Dat dai */
+  --branch-earth: light-dark(oklch(0.495 0.122 66), oklch(0.765 0.118 72));
+  --branch-earth-soft: light-dark(oklch(0.952 0.032 74), oklch(0.268 0.042 68));
+  --branch-earth-ink: light-dark(oklch(0.992 0.006 72), oklch(0.16 0.024 68));
+
+  /* 2. Equatorial Terracotta — Khi hau */
+  --branch-climate: light-dark(oklch(0.505 0.152 34), oklch(0.745 0.138 38));
+  --branch-climate-soft: light-dark(oklch(0.952 0.034 38), oklch(0.268 0.046 34));
+  --branch-climate-ink: light-dark(oklch(0.992 0.006 38), oklch(0.16 0.024 34));
+
+  /* 3. Tidal Cobalt — Song ngoi & Thuy trieu */
+  --branch-river: light-dark(oklch(0.465 0.132 232), oklch(0.735 0.122 228));
+  --branch-river-soft: light-dark(oklch(0.948 0.03 230), oklch(0.262 0.045 232));
+  --branch-river-ink: light-dark(oklch(0.992 0.006 230), oklch(0.155 0.024 232));
+
+  /* 4. Mangrove Forest — Sinh vat */
+  --branch-bio: light-dark(oklch(0.455 0.122 152), oklch(0.74 0.122 152));
+  --branch-bio-soft: light-dark(oklch(0.946 0.032 152), oklch(0.26 0.044 152));
+  --branch-bio-ink: light-dark(oklch(0.992 0.006 152), oklch(0.155 0.024 152));
+
+  /* 5. Gulf Teal — Bien & Hai dao */
+  --branch-sea: light-dark(oklch(0.445 0.102 194), oklch(0.735 0.108 192));
+  --branch-sea-soft: light-dark(oklch(0.945 0.028 194), oklch(0.26 0.042 194));
+  --branch-sea-ink: light-dark(oklch(0.992 0.006 194), oklch(0.155 0.024 194));
+
+  /* 6. Plum Ink — Danh gia & Van dung */
+  --branch-apply: light-dark(oklch(0.465 0.124 308), oklch(0.755 0.118 308));
+  --branch-apply-soft: light-dark(oklch(0.948 0.028 308), oklch(0.265 0.044 308));
+  --branch-apply-ink: light-dark(oklch(0.992 0.006 308), oklch(0.16 0.024 308));
+
+  /* Elevation shadows (layered transparent, color tokens via light-dark) */
+  --shadow-ink-near: light-dark(oklch(0.18 0.02 222 / 0.06), oklch(0.04 0.01 224 / 0.42));
+  --shadow-ink-far: light-dark(oklch(0.18 0.02 222 / 0.1), oklch(0.02 0.01 224 / 0.58));
+  --shadow-sm: 0 1px 2px var(--shadow-ink-near);
+  --shadow-md: 0 2px 6px var(--shadow-ink-near), 0 8px 20px var(--shadow-ink-far);
+  --shadow-panel: 0 4px 12px var(--shadow-ink-near), 0 16px 36px var(--shadow-ink-far);
+
+  /* Concentric radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* Motion timings */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
+  --dur-panel: 340ms;
+
+  /* Scrollbar tokens (>= 3:1 contrast) */
+  --scrollbar-thumb: light-dark(oklch(0.62 0.018 214), oklch(0.52 0.02 220));
+  --scrollbar-track: transparent;
+  --color-backdrop: light-dark(oklch(0.2 0.024 222 / 0.5), oklch(0.08 0.015 224 / 0.66));
+}
