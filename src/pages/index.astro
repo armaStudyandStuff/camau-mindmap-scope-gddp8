@@ -85,10 +85,6 @@ const branches = (MINDMAP_DATA.children ?? []).map((b) => ({
             </button>
           </div>
           <span role="separator" aria-orientation="vertical" class="tool-sep"></span>
-          <button id="btn-quiz" type="button" class="tool-btn tool-btn--primary" title="Ôn tập bằng thẻ câu hỏi">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="5" width="13" height="15" rx="2"></rect><path d="M8 3h11a1 1 0 0 1 1 1v13" stroke-linecap="round"></path><path d="M8.5 10.5a2 2 0 1 1 2.5 1.9V14M11 16.5h.01" stroke-linecap="round"></path></svg>
-            <span class="hidden sm:inline">Ôn tập</span>
-          </button>
           <button id="btn-export" type="button" class="tool-btn tool-btn--icon" popovertarget="export-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Xuất file" title="Xuất file">
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </button>
@@ -202,42 +198,6 @@ const branches = (MINDMAP_DATA.children ?? []).map((b) => ({
         <button id="inspector-center" type="button" class="tool-btn">
           <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-linecap="round"></path></svg>
           Căn giữa
-        </button>
-      </div>
-    </dialog>
-
-    <!-- Quiz (modal) -->
-    <dialog id="quiz" class="quiz-dialog" aria-labelledby="quiz-title" closedby="any">
-      <div class="flex items-center justify-between gap-3 border-b border-[var(--color-divider)] px-5 py-3.5">
-        <h1 id="quiz-title" class="m-0 text-base font-bold" style="font-family: var(--font-display)">Ôn tập GDĐP 8</h1>
-        <div class="flex items-center gap-2">
-          <span id="quiz-counter" class="tabular text-sm font-medium text-[var(--color-ink-secondary)]"></span>
-          <form method="dialog"><button type="submit" class="tool-btn tool-btn--icon" aria-label="Đóng ôn tập" title="Đóng (Esc)">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"></path></svg>
-          </button></form>
-        </div>
-      </div>
-      <div class="h-1 bg-[var(--color-surface-active)]"><div id="quiz-progress" class="h-full w-0 bg-[var(--color-accent)]"></div></div>
-      <div id="quiz-card" class="scroller flex-1 overflow-y-auto px-5 py-5">
-        <p id="quiz-branch" class="m-0 mb-2 text-sm font-semibold"></p>
-        <p id="quiz-question" class="m-0 text-xl font-semibold leading-snug tracking-[-0.01em] [text-wrap:pretty]" style="font-family: var(--font-display)"></p>
-        <div id="quiz-answer" class="mt-5" hidden>
-          <p class="m-0 mb-2 text-sm font-semibold text-[var(--color-ink-secondary)]">Gợi ý từ bài học</p>
-          <ul id="quiz-hints" class="m-0 flex list-none flex-col gap-2.5 p-0"></ul>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-divider)] bg-[var(--color-surface-subtle)] px-3 py-2.5">
-        <button id="quiz-prev" type="button" class="tool-btn">
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          Câu trước
-        </button>
-        <div class="flex items-center gap-1">
-          <button id="quiz-goto" type="button" class="tool-btn">Xem trên sơ đồ</button>
-          <button id="quiz-reveal" type="button" class="tool-btn tool-btn--primary" aria-expanded="false" aria-controls="quiz-answer" autofocus>Hiện gợi ý</button>
-        </div>
-        <button id="quiz-next" type="button" class="tool-btn">
-          Câu sau
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
       </div>
     </dialog>

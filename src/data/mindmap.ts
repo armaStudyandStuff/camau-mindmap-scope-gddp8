@@ -87,7 +87,6 @@ export const MINDMAP_DATA: MindmapNodeData = {
     { label: 'Đường bờ biển', value: '~310 km' },
     { label: 'Giáp biển', value: '3 mặt' },
   ],
-  quiz: 'Vì sao vị trí 3 mặt giáp biển và địa hình đồng bằng thấp lại tạo nên những nét tự nhiên đặc trưng của tỉnh Cà Mau?',
   children: [
     // ==================== NHÁNH 1 (TRÁI) ====================
     {
@@ -103,7 +102,6 @@ export const MINDMAP_DATA: MindmapNodeData = {
         'Ngoài ra, địa phương còn có một số loại vật liệu xây dựng thông thường.',
         'Nhìn chung, tài nguyên khoáng sản có ý nghĩa đối với phát triển kinh tế, nhưng cần được khai thác hợp lí, tiết kiệm và gắn với bảo vệ môi trường.',
       ],
-      quiz: 'Hai loại khoáng sản chủ yếu của Cà Mau là gì và cần khai thác như thế nào để phát triển bền vững?',
       children: [
         {
           id: 'b1-1',
@@ -151,7 +149,6 @@ export const MINDMAP_DATA: MindmapNodeData = {
         'Cà Mau có địa hình chủ yếu là đồng bằng thấp, tương đối bằng phẳng, được hình thành từ quá trình bồi tụ phù sa của sông ngòi và biển.',
         'Độ cao địa hình nhìn chung thấp so với mực nước biển, có nhiều khu vực trũng thấp.',
       ],
-      quiz: 'Địa hình đồng bằng thấp và bằng phẳng mang lại những thuận lợi và khó khăn gì cho tỉnh Cà Mau?',
       children: [
         {
           id: 'b2-1',
@@ -200,7 +197,6 @@ export const MINDMAP_DATA: MindmapNodeData = {
         'Khí hậu Cà Mau phân hóa rõ rệt thành mùa mưa và mùa khô, lượng mưa dồi dào và độ ẩm cao.',
         'Thuận lợi cho phát triển nông nghiệp và thủy sản, nhưng cũng đặt ra yêu cầu chủ động phòng chống thiên tai và thích ứng với biến đổi khí hậu.',
       ],
-      quiz: 'Mùa mưa và mùa khô ở Cà Mau diễn ra vào những tháng nào và gây ra những thách thức gì?',
       children: [
         {
           id: 'b3-1',
@@ -252,7 +248,6 @@ export const MINDMAP_DATA: MindmapNodeData = {
         { label: 'Tổng chiều dài', value: '~14.000 km' },
         { label: 'Mật độ', value: '1,5–2 km/km²' },
       ],
-      quiz: 'Vì sao mạng lưới sông ngòi Cà Mau có dòng chảy hai chiều và chịu tác động kép?',
       children: [
         {
           id: 'b4-1',
@@ -309,7 +304,6 @@ export const MINDMAP_DATA: MindmapNodeData = {
         { label: 'Vườn Quốc gia', value: '2 (Mũi Cà Mau, U Minh Hạ)' },
         { label: 'Hệ sinh thái rừng', value: '2 kiểu đặc trưng' },
       ],
-      quiz: 'Kể tên các khu bảo tồn, hai hệ sinh thái rừng đặc trưng và những loài động vật quý hiếm ở Cà Mau.',
       children: [
         {
           id: 'b5-1',
@@ -377,7 +371,6 @@ export const MINDMAP_DATA: MindmapNodeData = {
         { label: 'Đường bờ biển', value: '~310 km' },
         { label: 'Cụm đảo chính', value: '3 cụm đảo' },
       ],
-      quiz: 'Vị trí 3 mặt giáp biển và 3 cụm đảo chính mang lại cho Cà Mau những thế mạnh gì?',
       children: [
         {
           id: 'b6-1',

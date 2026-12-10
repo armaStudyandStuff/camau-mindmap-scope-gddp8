@@ -1,6 +1,5 @@
 import { animate, stagger } from 'animejs';
-import { BRANCH_META, MINDMAP_DATA, collectQuizCards, countAllNodes } from '../data/mindmap';
-import type { QuizCard } from '../data/mindmap';
+import { BRANCH_META, MINDMAP_DATA, countAllNodes } from '../data/mindmap';
 import { exportAsMarkdown, exportAsPng, exportAsSvg } from './exporter';
 import type { LayoutMode, LayoutNode } from './layout';
 import { MindmapEngine } from './mindmap-engine';
@@ -165,14 +164,6 @@ function openInspector(node: LayoutNode) {
       list.append(btn);
     }
     inspBody.append(list);
-  }
-
-  const quiz = node.quiz ?? branch?.quiz;
-  if (quiz) {
-    const box = el('div', 'rounded-[var(--radius-md)] p-3.5');
-    box.style.backgroundColor = node.resolvedTheme === 'root' ? 'var(--color-accent-soft)' : BRANCH_META[node.resolvedTheme].cssSoft;
-    box.append(el('p', 'm-0 mb-1 text-sm font-semibold', 'Câu hỏi suy ngẫm'), el('p', 'm-0 text-sm [text-wrap:pretty]', quiz));
-    inspBody.append(box);
   }
 
   inspBody.scrollTop = 0;
@@ -389,92 +380,10 @@ window.addEventListener('storage', (e) => {
   if (e.key === 'color-scheme') applyScheme(e.newValue);
 });
 
-// ==================== QUIZ ====================
-const quiz = $<HTMLDialogElement>('quiz');
-const quizCards: QuizCard[] = collectQuizCards(MINDMAP_DATA);
-const quizCard = $('quiz-card');
-const quizAnswer = $('quiz-answer');
-const quizReveal = $<HTMLButtonElement>('quiz-reveal');
-let quizIndex = 0;
-
-function renderQuiz(direction = 0) {
-  const card = quizCards[quizIndex];
-  const branchEl = $('quiz-branch');
-  branchEl.textContent = card.branchTitle;
-  branchEl.style.color = card.themeKey === 'root' ? 'var(--color-accent)' : BRANCH_META[card.themeKey].cssColor;
-  $('quiz-question').textContent = card.question;
-  $('quiz-counter').textContent = `${quizIndex + 1}/${quizCards.length}`;
-  $('quiz-progress').style.width = `${((quizIndex + 1) / quizCards.length) * 100}%`;
-
-  const hints = $('quiz-hints');
-  hints.replaceChildren(
-    ...card.hints.map((h) => {
-      const li = el('li', 'border-l-2 pl-3 text-[0.9375rem] leading-relaxed [text-wrap:pretty]', h);
-      li.style.borderColor = card.themeKey === 'root' ? 'var(--color-accent)' : BRANCH_META[card.themeKey].cssColor;
-      return li;
-    }),
-  );
-  quizAnswer.hidden = true;
-  quizReveal.setAttribute('aria-expanded', 'false');
-  quizReveal.textContent = 'Hiện gợi ý';
-
-  if (direction !== 0 && !reduced()) {
-    animate(quizCard, { opacity: [0, 1], translateX: [direction * 16, 0], duration: 260, ease: 'out(3)' });
-  }
-}
-
-$('btn-quiz').addEventListener('click', () => {
-  renderQuiz();
-  quiz.showModal();
-  if (!reduced()) animate(quiz, { opacity: [0, 1], scale: [0.98, 1], duration: 300, ease: 'out(3)' });
-});
-quizReveal.addEventListener('click', () => {
-  const show = quizAnswer.hidden;
-  quizAnswer.hidden = !show;
-  quizReveal.setAttribute('aria-expanded', String(show));
-  quizReveal.textContent = show ? 'Ẩn gợi ý' : 'Hiện gợi ý';
-  if (show && !reduced()) {
-    animate(quizAnswer.querySelectorAll('li'), {
-      opacity: [0, 1],
-      translateY: [8, 0],
-      duration: 260,
-      delay: stagger(60),
-      ease: 'out(3)',
-    });
-  }
-});
-$('quiz-next').addEventListener('click', () => {
-  quizIndex = (quizIndex + 1) % quizCards.length;
-  renderQuiz(1);
-});
-$('quiz-prev').addEventListener('click', () => {
-  quizIndex = (quizIndex - 1 + quizCards.length) % quizCards.length;
-  renderQuiz(-1);
-});
-$('quiz-goto').addEventListener('click', () => {
-  const id = quizCards[quizIndex].nodeId;
-  quiz.close();
-  engine.selectNode(id, true);
-});
-quiz.addEventListener('keydown', (e) => {
-  if ((e.target as HTMLElement).closest('button')) return;
-  if (e.key === 'ArrowRight') $('quiz-next').click();
-  else if (e.key === 'ArrowLeft') $('quiz-prev').click();
-});
-if (!('closedBy' in HTMLDialogElement.prototype)) {
-  let downOutside = false;
-  const outside = (e: PointerEvent) => {
-    const r = quiz.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  };
-  quiz.addEventListener('pointerdown', (e) => (downOutside = outside(e)));
-  quiz.addEventListener('pointerup', (e) => downOutside && outside(e) && quiz.close());
-}
 
 // ==================== GLOBAL KEYS ====================
 window.addEventListener('keydown', (e) => {
   const typing = (e.target as HTMLElement).matches('input, textarea');
-  if (quiz.open) return;
   if (e.key === 'Escape' && engine.selectedId) engine.selectNode(null);
   if (typing) return;
   if (e.key === '/') {
